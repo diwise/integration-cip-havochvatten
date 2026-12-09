@@ -173,6 +173,11 @@ func (h hovClient) Load(ctx context.Context, nutsCodes map[string]string) ([]mod
 			continue
 		}
 
+		if profile == nil {
+			logger.Error("bath water profile not found, skipping", "nutsCode", nutsCode)
+			continue
+		}
+
 		sampleTemp := false
 		coperSmhi := false
 
